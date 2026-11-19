@@ -85,7 +85,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
               {allImages.map((src, index) => (
                 <SwiperSlide key={index}>
                   <div 
-                    style={{ position: 'relative', width: '100%', height: '400px', cursor: 'pointer' }}
+                    style={{ position: 'relative', width: '100%', height: 'clamp(220px, 55vw, 400px)', cursor: 'pointer' }}
                     onClick={() => handleImageClick(src)}
                   >
                     <Image src={src} alt={`${t(project.title, lang)} ${index + 1}`} fill style={{ objectFit: 'cover' }} />
@@ -138,7 +138,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           <h1 className="display-lg">{t(project.title, lang)}</h1>
           <p className="body-sm" style={{ marginTop: '8px' }}>{project.date}</p>
           {(project.demoLink || project.githubLink) && (
-            <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '24px' }}>
               {project.demoLink && (
                 <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '10px 24px' }}>
                   {label.demo}
@@ -199,10 +199,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           onClick={() => setIsModalOpen(false)}
           style={{
             position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100vw',
-            height: '100vh',
+            inset: 0,
             backgroundColor: 'rgba(0, 0, 0, 0.9)',
             zIndex: 9999,
             display: 'flex',
